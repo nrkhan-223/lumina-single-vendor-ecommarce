@@ -1,9 +1,9 @@
 import { useState, useMemo } from 'react';
 import { ShoppingBag, Search, Menu, User, Sun, Moon, X, ChevronRight, ArrowRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { useCartController } from '../../controllers/useCartController';
-import { useThemeController } from '../../controllers/useThemeController';
-import { useProductController } from '../../controllers/useProductController';
+import { useCartController } from '../../controllers/customer/useCartController';
+import { useThemeController } from '../../controllers/shared/useThemeController';
+import { useProductController } from '../../controllers/customer/useProductController';
 import { motion, AnimatePresence } from 'motion/react';
 
 export function Navbar() {

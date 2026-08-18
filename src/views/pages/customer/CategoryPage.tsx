@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
-import { ProductCard } from '../components/ProductCard';
-import { useProductController } from '../../controllers/useProductController';
+import { ProductCard } from '../../components/ProductCard';
+import { useProductController } from '../../../controllers/customer/useProductController';
 
 export function CategoryPage() {
   const { category, subcategory } = useParams<{ category: string; subcategory?: string }>();
@@ -110,10 +110,10 @@ export function CategoryPage() {
               </span>
               <div className="flex items-center gap-4">
                 <span className="text-xs font-bold tracking-widest text-zinc-400 uppercase hidden sm:inline-block">Sort by</span>
-                <select className="text-xs font-bold tracking-widest text-black dark:text-white uppercase bg-transparent border-none outline-none cursor-pointer p-0 focus:ring-0">
-                  <option>Featured</option>
-                  <option>Price: Low to High</option>
-                  <option>Price: High to Low</option>
+                <select className="text-xs font-bold tracking-widest text-zinc-900 dark:text-zinc-100 uppercase bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-2 outline-none cursor-pointer focus:ring-2 focus:ring-black dark:focus:ring-white transition-colors">
+                  <option className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100" value="featured">Featured</option>
+                  <option className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100" value="price-asc">Price: Low to High</option>
+                  <option className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100" value="price-desc">Price: High to Low</option>
                 </select>
               </div>
             </div>

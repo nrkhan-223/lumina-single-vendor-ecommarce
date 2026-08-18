@@ -1,4 +1,4 @@
-import { products } from '../models/productModel';
+import { products } from '../../models/productModel';
 
 export function useProductController() {
   const getAllProducts = () => products;

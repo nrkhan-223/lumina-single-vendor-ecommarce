@@ -1,7 +1,9 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Product } from '../../models/types';
 
 interface ProductCardProps {
+  key?: React.Key;
   product: Product;
 }
 

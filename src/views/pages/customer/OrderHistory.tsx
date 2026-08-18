@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { Package, ArrowRight, CheckCircle, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { MOCK_ORDERS } from '../../models/mockOrders';
+import { MOCK_ORDERS } from '../../../models/mockOrders';
 
 export function OrderHistory() {
   return (

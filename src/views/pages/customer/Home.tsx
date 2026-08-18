@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Hero } from '../components/Hero';
-import { ProductCard } from '../components/ProductCard';
-import { useProductController } from '../../controllers/useProductController';
+import { Hero } from '../../components/Hero';
+import { ProductCard } from '../../components/ProductCard';
+import { useProductController } from '../../../controllers/customer/useProductController';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 

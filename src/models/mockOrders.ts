@@ -1,4 +1,6 @@
-export const MOCK_ORDERS = [
+import { Order, OrderItem } from './types';
+
+export const MOCK_ORDERS: Order[] = [
   {
     id: 'ORD-984-723',
     date: 'October 24, 2026',

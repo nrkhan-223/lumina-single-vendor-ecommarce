@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, CheckCircle, Clock, MapPin, CreditCard, Package, Truck, Home } from 'lucide-react';
-import { MOCK_ORDERS } from '../../models/mockOrders';
+import { MOCK_ORDERS } from '../../../models/mockOrders';
 
 const STATUS_STEPS = [
   { id: 'Placed', label: 'Order Placed', icon: Package },

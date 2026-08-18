@@ -1,4 +1,4 @@
-import { useCartModel } from '../models/cartModel';
+import { useCartModel } from '../../models/cartModel';
 
 export function useCartController() {
   const store = useCartModel();

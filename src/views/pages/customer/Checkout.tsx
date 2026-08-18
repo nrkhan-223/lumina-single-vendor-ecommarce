@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useCartController } from '../../controllers/useCartController';
+import { useCartController } from '../../../controllers/customer/useCartController';
 import { ArrowLeft, CheckCircle2, MapPin, UserCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -214,6 +214,21 @@ export function Checkout() {
                         <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Postal Code</label>
                         <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
                       </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Email Address</label>
+                        <input required type="email" placeholder="Email for order updates" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Phone Number</label>
+                        <input required type="tel" placeholder="For delivery questions" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Order Notes (Optional)</label>
+                      <textarea rows={2} placeholder="Special instructions for delivery..." className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors resize-none" />
                     </div>
                     
                     {MOCK_ADDRESSES.length > 0 && (

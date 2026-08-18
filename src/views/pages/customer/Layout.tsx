@@ -1,7 +1,7 @@
 import { Outlet, Link } from 'react-router-dom';
-import { Navbar } from '../components/Navbar';
-import { CartSidebar } from '../components/CartSidebar';
-import { useThemeController } from '../../controllers/useThemeController';
+import { Navbar } from '../../components/Navbar';
+import { CartSidebar } from '../../components/CartSidebar';
+import { useThemeController } from '../../../controllers/shared/useThemeController';
 
 export function Layout() {
   useThemeController(); // Initialize theme

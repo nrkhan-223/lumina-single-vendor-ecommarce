@@ -1,7 +1,7 @@
 import { X, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { useCartController } from '../../controllers/useCartController';
+import { useCartController } from '../../controllers/customer/useCartController';
 
 export function CartSidebar() {
   const { 

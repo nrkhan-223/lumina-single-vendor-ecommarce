@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useProductController } from '../../controllers/useProductController';
-import { useCartController } from '../../controllers/useCartController';
+import { useProductController } from '../../../controllers/customer/useProductController';
+import { useCartController } from '../../../controllers/customer/useCartController';
 import { ArrowLeft, Plus, Ruler, Sparkles, Truck, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 

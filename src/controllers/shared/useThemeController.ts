@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useThemeModel } from '../models/themeModel';
+import { useThemeModel } from '../../models/themeModel';
 
 export function useThemeController() {
   const theme = useThemeModel((state) => state.theme);

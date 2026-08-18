@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Package, User, MapPin, CreditCard, Settings, LogOut, ArrowRight } from 'lucide-react';
+import { Package, User, MapPin, Settings, LogOut, ArrowRight, Shield } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const PROFILE_LINKS = [
@@ -22,10 +22,10 @@ const PROFILE_LINKS = [
     to: '/profile/addresses',
   },
   {
-    title: 'Payment Methods',
-    description: 'Manage your saved payment methods',
-    icon: CreditCard,
-    to: '/profile', // Placeholder route for now
+    title: 'Admin Dashboard',
+    description: 'Manage products, orders, and store settings',
+    icon: Shield,
+    to: '/admin',
   },
   {
     title: 'Account Settings',
