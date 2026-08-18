@@ -1,17 +1,45 @@
-import { useState } from 'react';
-import { ShoppingBag, Search, Menu, User, Sun, Moon, X, ChevronRight } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { ShoppingBag, Search, Menu, User, Sun, Moon, X, ChevronRight, ArrowRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useCartController } from '../../controllers/useCartController';
 import { useThemeController } from '../../controllers/useThemeController';
+import { useProductController } from '../../controllers/useProductController';
 import { motion, AnimatePresence } from 'motion/react';
 
 export function Navbar() {
   const { itemCount, openCart } = useCartController();
   const { theme, toggleTheme } = useThemeController();
+  const { getAllProducts } = useProductController();
   const location = useLocation();
+  
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const isActive = (path: string) => location.pathname === path;
+  
+  const allProducts = getAllProducts();
+  
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    const query = searchQuery.toLowerCase();
+    return allProducts.filter(p => 
+      p.name.toLowerCase().includes(query) || 
+      p.category.toLowerCase().includes(query) ||
+      p.description.toLowerCase().includes(query)
+    ).slice(0, 8); // Limit to top 8 results for grid view
+  }, [searchQuery, allProducts]);
+
+  const openSearch = () => {
+    setIsMobileMenuOpen(false);
+    setIsSearchOpen(true);
+    setSearchQuery('');
+  };
+
+  const closeSearch = () => {
+    setIsSearchOpen(false);
+    setSearchQuery('');
+  };
 
   return (
     <>
@@ -43,7 +71,10 @@ export function Navbar() {
 
             {/* Right section - Search & Cart */}
             <div className="flex-1 flex items-center justify-end space-x-3 sm:space-x-5">
-              <button className="p-2 text-zinc-900 dark:text-zinc-100 hover:text-zinc-500 dark:hover:text-zinc-400 transition-colors hidden sm:block">
+              <button 
+                onClick={openSearch}
+                className="p-2 text-zinc-900 dark:text-zinc-100 hover:text-zinc-500 dark:hover:text-zinc-400 transition-colors hidden sm:block"
+              >
                 <Search className="w-4 h-4 stroke-[2]" />
               </button>
               <button className="p-2 text-zinc-900 dark:text-zinc-100 hover:text-zinc-500 dark:hover:text-zinc-400 transition-colors hidden sm:block">
@@ -74,6 +105,79 @@ export function Navbar() {
           </div>
         </div>
       </nav>
+
+      {/* Search Overlay */}
+      <AnimatePresence>
+        {isSearchOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-50 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl flex flex-col"
+          >
+            <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col h-full">
+              {/* Search Header */}
+              <div className="flex items-center justify-between mb-8 sm:mb-16">
+                <span className="text-[10px] font-black tracking-widest uppercase text-zinc-500">Search</span>
+                <button 
+                  onClick={closeSearch}
+                  className="p-4 -mr-4 rounded-full text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              {/* Search Input */}
+              <div className="relative mb-8 sm:mb-12">
+                <input 
+                  type="text" 
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="What are you looking for?"
+                  autoFocus
+                  className="w-full bg-transparent border-none outline-none text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter text-zinc-900 dark:text-white placeholder:text-zinc-300 dark:placeholder:text-zinc-800 focus:ring-0 px-0"
+                />
+              </div>
+
+              {/* Search Results */}
+              <div className="flex-1 overflow-y-auto pb-20 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                {searchQuery.trim() !== '' && searchResults.length === 0 ? (
+                  <p className="text-zinc-500 dark:text-zinc-400 text-lg">No results found for "{searchQuery}"</p>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 max-w-none">
+                    {searchResults.map((product, idx) => (
+                      <motion.div 
+                        key={product.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: idx * 0.05 }}
+                      >
+                        <Link 
+                          to={`/product/${product.id}`}
+                          onClick={closeSearch}
+                          className="group flex md:flex-col items-center md:items-start gap-4 sm:gap-6 p-2 sm:p-4 md:p-5 -ml-2 sm:-ml-4 md:ml-0 rounded-2xl hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors h-full"
+                        >
+                          <div className="w-16 h-20 sm:w-24 sm:h-32 md:w-full md:h-auto md:aspect-[4/5] rounded-xl bg-zinc-100 dark:bg-zinc-900 overflow-hidden shrink-0">
+                            <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                          </div>
+                          <div className="flex-1 md:w-full md:mt-2">
+                            <h3 className="text-base sm:text-2xl md:text-lg font-black tracking-tight text-zinc-900 dark:text-white uppercase mb-1 sm:mb-2 group-hover:text-zinc-600 dark:group-hover:text-zinc-400 transition-colors md:line-clamp-2">{product.name}</h3>
+                            <p className="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-zinc-500">{product.category} &mdash; ${product.price.toFixed(2)}</p>
+                          </div>
+                          <div className="md:hidden w-8 h-8 sm:w-12 sm:h-12 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center group-hover:bg-black group-hover:dark:bg-white group-hover:border-black group-hover:dark:border-white transition-all shrink-0">
+                            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-zinc-400 group-hover:text-white group-hover:dark:text-black" />
+                          </div>
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Mobile Menu Drawer */}
       <AnimatePresence>
@@ -150,7 +254,10 @@ export function Navbar() {
                     </button>
                   </div>
                   <div className="flex items-center gap-4">
-                    <button className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors">
+                    <button 
+                      onClick={openSearch}
+                      className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors"
+                    >
                       <Search className="w-4 h-4" /> Search
                     </button>
                   </div>
