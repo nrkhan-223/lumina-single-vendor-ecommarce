@@ -1,0 +1,8 @@
+{
+  "name": "Lumina",
+  "description": "A single-vendor minimalist e-commerce frontend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
