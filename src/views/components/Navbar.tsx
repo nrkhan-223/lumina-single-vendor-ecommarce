@@ -77,9 +77,12 @@ export function Navbar() {
               >
                 <Search className="w-4 h-4 stroke-[2]" />
               </button>
-              <button className="p-2 text-zinc-900 dark:text-zinc-100 hover:text-zinc-500 dark:hover:text-zinc-400 transition-colors hidden sm:block">
+              <Link 
+                to="/account"
+                className="p-2 text-zinc-900 dark:text-zinc-100 hover:text-zinc-500 dark:hover:text-zinc-400 transition-colors hidden sm:block"
+              >
                 <User className="w-4 h-4 stroke-[2]" />
-              </button>
+              </Link>
               <button onClick={toggleTheme} className="p-2 text-zinc-900 dark:text-zinc-100 hover:text-zinc-500 dark:hover:text-zinc-400 transition-colors">
                 {theme === 'dark' ? <Sun className="w-4 h-4 stroke-[2]" /> : <Moon className="w-4 h-4 stroke-[2]" />}
               </button>
@@ -212,7 +215,17 @@ export function Navbar() {
 
               <div className="flex-1 overflow-y-auto py-8 px-6 flex flex-col gap-8">
                 <div className="space-y-6">
-                  <h4 className="text-[10px] font-black tracking-[0.2em] uppercase text-zinc-400 mb-2">Explore</h4>
+  
+
+                  <div className="flex items-center gap-4">
+                    <button 
+                      onClick={openSearch}
+                      className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors"
+                    >
+                      <Search className="w-4 h-4" /> Search
+                    </button>
+                  </div>
+                <h4 className="text-[10px] font-black tracking-[0.2em] uppercase text-zinc-400 mb-2 py-1">Explore</h4>
                   <Link 
                     to="/category/all" 
                     onClick={() => setIsMobileMenuOpen(false)}
@@ -249,18 +262,15 @@ export function Navbar() {
 
                 <div className="mt-auto space-y-6 pt-8 border-t border-zinc-100 dark:border-zinc-900">
                   <div className="flex items-center gap-4">
-                    <button className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors">
-                      <User className="w-4 h-4" /> Account
-                    </button>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <button 
-                      onClick={openSearch}
+                    <Link 
+                      to="/account"
+                      onClick={() => setIsMobileMenuOpen(false)}
                       className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors"
                     >
-                      <Search className="w-4 h-4" /> Search
-                    </button>
+                      <User className="w-4 h-4" /> Account
+                    </Link>
                   </div>
+                
                 </div>
               </div>
             </motion.div>

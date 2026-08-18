@@ -1,30 +1,99 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCartController } from '../../controllers/useCartController';
-import { ArrowLeft, CreditCard, Lock, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, MapPin, UserCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+
+const MOCK_ADDRESSES = [
+  {
+    id: 1,
+    type: 'Default Shipping',
+    name: 'John Doe',
+    street: '123 Minimalist Way',
+    city: 'Portland',
+    state: 'OR',
+    zip: '97204',
+    country: 'United States'
+  },
+  {
+    id: 2,
+    type: 'Office',
+    name: 'John Doe',
+    street: '456 Tech Avenue, Suite 100',
+    city: 'Seattle',
+    state: 'WA',
+    zip: '98101',
+    country: 'United States'
+  }
+];
 
 export function Checkout() {
   const { cartItems, subtotal, clearCart } = useCartController();
   const navigate = useNavigate();
   
+  const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [selectedAddressId, setSelectedAddressId] = useState(MOCK_ADDRESSES[0]?.id || null);
+  const [showAddressForm, setShowAddressForm] = useState(MOCK_ADDRESSES.length === 0);
 
   const shipping = 0; // Complimentary shipping
   const total = subtotal + shipping;
 
   const handleCheckout = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedAddressId && !showAddressForm) return;
+
     setIsProcessing(true);
     
-    // Simulate payment processing
+    // Simulate order placement
     setTimeout(() => {
       setIsProcessing(false);
       setIsSuccess(true);
       clearCart();
     }, 2000);
   };
+
+  if (cartItems.length === 0 && !isSuccess) {
+    return (
+      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4">
+        <h2 className="text-2xl font-black tracking-widest text-zinc-900 dark:text-white mb-6 uppercase">Your cart is empty</h2>
+        <Link 
+          to="/category/all" 
+          className="inline-flex items-center justify-center rounded-full bg-black dark:bg-white text-white dark:text-black px-8 py-4 text-xs font-black tracking-widest uppercase hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+        >
+          Explore Collection
+        </Link>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4 transition-colors duration-300">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="bg-white dark:bg-zinc-900 p-12 rounded-3xl max-w-lg w-full text-center shadow-xl border border-zinc-100 dark:border-zinc-800"
+        >
+          <div className="w-20 h-20 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-8">
+            <UserCircle className="w-10 h-10 text-zinc-900 dark:text-white" />
+          </div>
+          <h2 className="text-3xl font-black tracking-tight text-zinc-900 dark:text-white mb-4 uppercase">Login Required</h2>
+          <p className="text-zinc-500 dark:text-zinc-400 mb-8 leading-relaxed">
+            You must be logged in to securely place your order and access your saved shipping details.
+          </p>
+          <Link 
+            to="/account" 
+            className="inline-flex items-center justify-center rounded-full bg-black dark:bg-white text-white dark:text-black px-8 py-4 text-xs font-black tracking-widest uppercase hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors w-full"
+          >
+            Sign In to Checkout
+          </Link>
+        </motion.div>
+      </div>
+    );
+  }
 
   if (isSuccess) {
     return (
@@ -42,26 +111,12 @@ export function Checkout() {
             Thank you for your purchase. We have received your order and will send a confirmation email shortly with your tracking details.
           </p>
           <Link 
-            to="/category/all" 
+            to="/orders" 
             className="inline-flex items-center justify-center rounded-full bg-black dark:bg-white text-white dark:text-black px-8 py-4 text-xs font-black tracking-widest uppercase hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors w-full"
           >
-            Continue Shopping
+            View Order Status
           </Link>
         </motion.div>
-      </div>
-    );
-  }
-
-  if (cartItems.length === 0) {
-    return (
-      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4">
-        <h2 className="text-2xl font-black tracking-widest text-zinc-900 dark:text-white mb-6 uppercase">Your cart is empty</h2>
-        <Link 
-          to="/category/all" 
-          className="inline-flex items-center justify-center rounded-full bg-black dark:bg-white text-white dark:text-black px-8 py-4 text-xs font-black tracking-widest uppercase hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
-        >
-          Explore Collection
-        </Link>
       </div>
     );
   }
@@ -87,91 +142,96 @@ export function Checkout() {
           <div className="w-full lg:w-3/5">
             <form onSubmit={handleCheckout} className="space-y-12">
               
-              {/* Contact Info */}
+              {/* Shipping Address Selection */}
               <div className="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-100 dark:border-zinc-800">
-                <h3 className="text-sm font-black tracking-[0.2em] uppercase text-zinc-900 dark:text-white mb-6">Contact Information</h3>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Email Address</label>
-                    <input required type="email" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" placeholder="hello@example.com" />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Phone Number</label>
-                    <input required type="tel" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" placeholder="+1 (555) 000-0000" />
-                  </div>
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-sm font-black tracking-[0.2em] uppercase text-zinc-900 dark:text-white">Shipping Address</h3>
+                  {!showAddressForm && (
+                    <button 
+                      type="button"
+                      onClick={() => setShowAddressForm(true)}
+                      className="text-[10px] font-black tracking-widest uppercase text-zinc-500 hover:text-black dark:hover:text-white transition-colors"
+                    >
+                      + Add New
+                    </button>
+                  )}
                 </div>
+
+                {!showAddressForm ? (
+                  <div className="space-y-4">
+                    {MOCK_ADDRESSES.map((address) => (
+                      <label 
+                        key={address.id} 
+                        className={`flex items-start gap-4 p-5 rounded-2xl border cursor-pointer transition-colors ${selectedAddressId === address.id ? 'border-black dark:border-white bg-zinc-50 dark:bg-zinc-900/50' : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700'}`}
+                      >
+                        <div className="mt-1 flex items-center justify-center shrink-0">
+                          <input 
+                            type="radio" 
+                            name="address" 
+                            className="w-4 h-4 text-black bg-white border-zinc-300 focus:ring-black dark:bg-zinc-950 dark:border-zinc-700" 
+                            checked={selectedAddressId === address.id}
+                            onChange={() => setSelectedAddressId(address.id)}
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between mb-1">
+                            <h4 className="text-xs font-black tracking-widest uppercase text-zinc-900 dark:text-white">
+                              {address.type}
+                            </h4>
+                          </div>
+                          <div className="text-sm font-bold text-zinc-500 leading-relaxed">
+                            <p className="text-zinc-900 dark:text-white mb-1">{address.name}</p>
+                            <p>{address.street}</p>
+                            <p>{address.city}, {address.state} {address.zip}</p>
+                            <p>{address.country}</p>
+                          </div>
+                        </div>
+                      </label>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">First Name</label>
+                        <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Last Name</label>
+                        <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Street Address</label>
+                      <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">City</label>
+                        <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Postal Code</label>
+                        <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
+                      </div>
+                    </div>
+                    
+                    {MOCK_ADDRESSES.length > 0 && (
+                      <div className="pt-4 flex justify-end">
+                        <button 
+                          type="button"
+                          onClick={() => setShowAddressForm(false)}
+                          className="text-[10px] font-black tracking-widest uppercase text-zinc-500 hover:text-black dark:hover:text-white transition-colors"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {/* Shipping Address */}
-              <div className="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-100 dark:border-zinc-800">
-                <h3 className="text-sm font-black tracking-[0.2em] uppercase text-zinc-900 dark:text-white mb-6">Shipping Address</h3>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">First Name</label>
-                      <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Last Name</label>
-                      <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Street Address</label>
-                    <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">City</label>
-                      <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Postal Code</label>
-                      <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Payment Info */}
-              <div className="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-sm border border-zinc-100 dark:border-zinc-800 relative overflow-hidden">
-                <div className="absolute top-8 right-8 text-zinc-300 dark:text-zinc-700">
-                  <CreditCard className="w-12 h-12" />
-                </div>
-                <h3 className="text-sm font-black tracking-[0.2em] uppercase text-zinc-900 dark:text-white mb-6 flex items-center gap-2">
-                  <Lock className="w-4 h-4" /> Secure Payment
-                </h3>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Card Number</label>
-                    <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors font-mono" placeholder="0000 0000 0000 0000" maxLength={19} />
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">Expiry Date</label>
-                      <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors font-mono" placeholder="MM/YY" maxLength={5} />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-bold tracking-widest uppercase text-zinc-500 mb-2">CVC</label>
-                      <input required type="text" className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-black dark:focus:border-white transition-colors font-mono" placeholder="123" maxLength={4} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <button 
-                type="submit"
-                disabled={isProcessing}
-                className="group relative w-full rounded-2xl bg-black dark:bg-white text-white dark:text-black px-8 py-6 text-xs font-black tracking-[0.2em] uppercase overflow-hidden transition-all shadow-xl hover:shadow-2xl flex justify-center items-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                <span className="relative z-10 flex items-center gap-2 group-hover:text-black dark:group-hover:text-white transition-colors duration-500">
-                  {isProcessing ? 'Processing Order...' : `Pay $${total.toFixed(2)}`}
-                </span>
-                <div className="absolute inset-0 h-full w-full bg-zinc-100 dark:bg-zinc-900 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out" />
-              </button>
-            </form>
-          </div>
+      
 
           {/* Right Column - Order Summary */}
           <div className="w-full lg:w-2/5 lg:sticky lg:top-32">
@@ -215,6 +275,23 @@ export function Checkout() {
             </div>
           </div>
           
+
+
+
+        {/* Submit Button */}
+              <button 
+                type="submit"
+                disabled={isProcessing || (!selectedAddressId && !showAddressForm)}
+                className="group relative w-full rounded-2xl bg-black dark:bg-white text-white dark:text-black px-8 py-6 text-xs font-black tracking-[0.2em] uppercase overflow-hidden transition-all shadow-xl hover:shadow-2xl flex justify-center items-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                <span className="relative z-10 flex items-center gap-2 group-hover:text-black dark:group-hover:text-white transition-colors duration-500">
+                  {isProcessing ? 'Processing Order...' : `Place Order • $${total.toFixed(2)}`}
+                </span>
+                <div className="absolute inset-0 h-full w-full bg-zinc-100 dark:bg-zinc-900 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out" />
+              </button>
+            </form>
+          </div>
+
         </div>
       </div>
     </div>
