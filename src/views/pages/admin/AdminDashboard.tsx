@@ -138,7 +138,12 @@ export function AdminDashboard() {
             {bestSellers.map((product) => (
               <div key={product.id} className="flex items-center gap-4 group cursor-pointer">
                 <div className="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-800 overflow-hidden shrink-0">
-                  <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <img 
+                    src={product.imageUrl} 
+                    alt={product.name} 
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+                  />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-bold text-zinc-900 dark:text-white truncate mb-1">{product.name}</h4>

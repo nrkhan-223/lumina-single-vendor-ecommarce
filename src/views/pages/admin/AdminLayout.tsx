@@ -1,17 +1,22 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Package, ShoppingCart, Users, Settings, LogOut, ArrowLeft, Sun, Moon } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingCart, Users, Settings, LogOut, ArrowLeft, Sun, Moon, MessageSquare } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useThemeController } from '../../../controllers/shared/useThemeController';
+import { useMessageController } from '../../../controllers';
 
 export function AdminLayout() {
   const location = useLocation();
   const { theme, toggleTheme } = useThemeController();
+  const { conversations } = useMessageController();
+
+  const unreadMessages = conversations.reduce((sum, conv) => sum + conv.unreadByAdmin, 0);
 
   const navItems = [
     { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
     { name: 'Products', path: '/admin/products', icon: Package },
     { name: 'Orders', path: '/admin/orders', icon: ShoppingCart },
     { name: 'Customers', path: '/admin/customers', icon: Users },
+    { name: 'Messages', path: '/admin/messages', icon: MessageSquare, badge: unreadMessages },
     { name: 'Settings', path: '/admin/settings', icon: Settings },
   ];
 
@@ -39,14 +44,21 @@ export function AdminLayout() {
                 <Link
                   key={item.name}
                   to={item.path}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold tracking-widest uppercase transition-all ${
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs font-bold tracking-widest uppercase transition-all ${
                     isActive 
                       ? 'bg-black dark:bg-white text-white dark:text-black' 
                       : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white'
                   }`}
                 >
-                  <item.icon className="w-4 h-4" />
-                  {item.name}
+                  <div className="flex items-center gap-3">
+                    <item.icon className="w-4 h-4" />
+                    {item.name}
+                  </div>
+                  {item.badge ? (
+                    <span className="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full">
+                      {item.badge}
+                    </span>
+                  ) : null}
                 </Link>
               );
             })}

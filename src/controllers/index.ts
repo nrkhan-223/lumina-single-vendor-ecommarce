@@ -12,3 +12,4 @@ export { useAdminDashboardController } from './admin/useAdminDashboardController
 
 // Shared Controllers
 export { useThemeController } from './shared/useThemeController';
+export { useMessageController } from './shared/useMessageController';

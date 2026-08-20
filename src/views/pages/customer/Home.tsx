@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Hero } from '../../components/Hero';
 import { ProductCard } from '../../components/ProductCard';
 import { useProductController } from '../../../controllers/customer/useProductController';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
 export function Home() {
@@ -19,11 +18,16 @@ export function Home() {
           <div className="flex flex-col lg:flex-row gap-6 h-auto lg:h-[700px]">
             
             {/* Left Massive Card */}
-            <Link to="/category/decor" className="group relative rounded-3xl w-full lg:w-1/2 h-[500px] lg:h-full bg-zinc-100 overflow-hidden block">
-              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop" alt="Decor" className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/0 opacity-70 group-hover:opacity-90 transition-opacity duration-500" />
+            <Link to="/category/decor" className="group relative rounded-3xl w-full lg:w-1/2 h-[500px] lg:h-full bg-zinc-100 dark:bg-zinc-900 overflow-hidden block">
+              <img 
+                src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop" 
+                alt="Decor" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/0 opacity-70 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none" />
               
-              <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-between">
+              <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-between pointer-events-none">
                 <div className="flex justify-between items-start text-white/80">
                   <span className="text-[10px] font-black tracking-[0.3em] uppercase">01 // Objects</span>
                 </div>
@@ -34,7 +38,7 @@ export function Home() {
                       <span className="block transition-transform duration-500 group-hover:-translate-y-full">Explore Collection</span>
                       <span className="absolute inset-0 block transition-transform duration-500 translate-y-full group-hover:translate-y-0">Explore Collection</span>
                     </span>
-                    <ArrowRight className="w-4 h-4 ml-4 transform group-hover:translate-x-2 transition-transform duration-500" />
+                    <ArrowRight className="w-4 h-4 ml-4 group-hover:translate-x-2 transition-transform duration-500" />
                   </div>
                 </div>
               </div>
@@ -43,11 +47,16 @@ export function Home() {
             {/* Right Stacked Column */}
             <div className="flex flex-col w-full lg:w-1/2 gap-6 h-[800px] lg:h-full">
               
-              <Link to="/category/kitchen" className="group relative rounded-3xl w-full h-1/2 bg-zinc-100 overflow-hidden block">
-                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1000&auto=format&fit=crop" alt="Kitchen" className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/0 opacity-70 group-hover:opacity-90 transition-opacity duration-500" />
+              <Link to="/category/kitchen" className="group relative rounded-3xl w-full h-1/2 bg-zinc-100 dark:bg-zinc-900 overflow-hidden block">
+                <img 
+                  src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1000&auto=format&fit=crop" 
+                  alt="Kitchen" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/0 opacity-70 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none" />
                 
-                <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-between">
+                <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-between pointer-events-none">
                   <div className="flex justify-between items-start text-white/80">
                     <span className="text-[10px] font-black tracking-[0.3em] uppercase">02 // Culinary</span>
                   </div>
@@ -58,17 +67,22 @@ export function Home() {
                         <span className="block transition-transform duration-500 group-hover:-translate-y-full">Explore Collection</span>
                         <span className="absolute inset-0 block transition-transform duration-500 translate-y-full group-hover:translate-y-0">Explore Collection</span>
                       </span>
-                      <ArrowRight className="w-4 h-4 ml-4 transform group-hover:translate-x-2 transition-transform duration-500" />
+                      <ArrowRight className="w-4 h-4 ml-4 group-hover:translate-x-2 transition-transform duration-500" />
                     </div>
                   </div>
                 </div>
               </Link>
 
-              <Link to="/category/living" className="group relative rounded-3xl w-full h-1/2 bg-zinc-100 overflow-hidden block">
-                <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=1000&auto=format&fit=crop" alt="Living" className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/0 opacity-70 group-hover:opacity-90 transition-opacity duration-500" />
+              <Link to="/category/living" className="group relative rounded-3xl w-full h-1/2 bg-zinc-100 dark:bg-zinc-900 overflow-hidden block">
+                <img 
+                  src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=1000&auto=format&fit=crop" 
+                  alt="Living" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/0 opacity-70 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none" />
                 
-                <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-between">
+                <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-between pointer-events-none">
                   <div className="flex justify-between items-start text-white/80">
                     <span className="text-[10px] font-black tracking-[0.3em] uppercase">03 // Spaces</span>
                   </div>
@@ -79,7 +93,7 @@ export function Home() {
                         <span className="block transition-transform duration-500 group-hover:-translate-y-full">Explore Collection</span>
                         <span className="absolute inset-0 block transition-transform duration-500 translate-y-full group-hover:translate-y-0">Explore Collection</span>
                       </span>
-                      <ArrowRight className="w-4 h-4 ml-4 transform group-hover:translate-x-2 transition-transform duration-500" />
+                      <ArrowRight className="w-4 h-4 ml-4 group-hover:translate-x-2 transition-transform duration-500" />
                     </div>
                   </div>
                 </div>
@@ -108,10 +122,20 @@ export function Home() {
             </div>
             <div className="order-1 lg:order-2 relative">
               <div className="aspect-[4/5] rounded-3xl bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?q=80&w=1000&auto=format&fit=crop" alt="Editorial" className="w-full h-full object-cover" />
+                <img 
+                  src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?q=80&w=1000&auto=format&fit=crop" 
+                  alt="Editorial" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover" 
+                />
               </div>
               <div className="hidden lg:block absolute -left-12 -bottom-12 w-64 h-64 rounded-3xl bg-zinc-100 dark:bg-zinc-800 border border-white dark:border-zinc-700 shadow-2xl p-4 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=800&auto=format&fit=crop" alt="Detail" className="w-full h-full object-cover rounded-xl" />
+                <img 
+                  src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=800&auto=format&fit=crop" 
+                  alt="Detail" 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover rounded-xl" 
+                />
               </div>
             </div>
           </div>

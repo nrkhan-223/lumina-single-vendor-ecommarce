@@ -87,6 +87,7 @@ export function AdminOrderDetails() {
                     <img 
                       src={item.imageUrl} 
                       alt={item.name} 
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />
                   </div>

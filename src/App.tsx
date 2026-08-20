@@ -29,6 +29,7 @@ const AdminOrderDetails = lazy(() => import('./views/pages/admin/AdminOrderDetai
 const AdminCustomers = lazy(() => import('./views/pages/admin/AdminCustomers').then(m => ({ default: m.AdminCustomers })));
 const AdminCustomerDetails = lazy(() => import('./views/pages/admin/AdminCustomerDetails').then(m => ({ default: m.AdminCustomerDetails })));
 const AdminSettings = lazy(() => import('./views/pages/admin/AdminSettings').then(m => ({ default: m.AdminSettings })));
+const AdminMessages = lazy(() => import('./views/pages/admin/AdminMessages').then(m => ({ default: m.AdminMessages })));
 
 // Minimalist Loading Fallback matching Lumina Design
 function RouteLoadingFallback() {
@@ -74,6 +75,7 @@ export default function App() {
             <Route path="orders/:id" element={<AdminOrderDetails />} />
             <Route path="customers" element={<AdminCustomers />} />
             <Route path="customers/:id" element={<AdminCustomerDetails />} />
+            <Route path="messages" element={<AdminMessages />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
           

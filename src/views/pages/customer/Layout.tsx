@@ -1,6 +1,7 @@
 import { Outlet, Link } from 'react-router-dom';
 import { Navbar } from '../../components/Navbar';
 import { CartSidebar } from '../../components/CartSidebar';
+import { ChatWidget } from '../../components/ChatWidget';
 import { useThemeController } from '../../../controllers/shared/useThemeController';
 
 export function Layout() {
@@ -83,6 +84,7 @@ export function Layout() {
       </footer>
 
       <CartSidebar />
+      <ChatWidget />
     </div>
   );
 }

@@ -75,7 +75,12 @@ export function AdminProducts() {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-lg bg-zinc-100 dark:bg-zinc-800 overflow-hidden shrink-0">
-                        <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
+                        <img 
+                          src={product.imageUrl} 
+                          alt={product.name} 
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover" 
+                        />
                       </div>
                       <div>
                         <p className="text-sm font-bold text-zinc-900 dark:text-white">{product.name}</p>

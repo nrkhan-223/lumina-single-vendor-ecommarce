@@ -141,7 +141,12 @@ export function OrderDetails() {
                   className="flex gap-4 sm:gap-6"
                 >
                   <div className="w-24 h-32 sm:w-32 sm:h-40 rounded-xl bg-zinc-100 dark:bg-zinc-900 overflow-hidden shrink-0">
-                    <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal" />
+                    <img 
+                      src={item.imageUrl} 
+                      alt={item.name} 
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover" 
+                    />
                   </div>
                   <div className="flex-1 py-1 flex flex-col justify-between">
                     <div>

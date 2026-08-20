@@ -71,6 +71,7 @@ export function CartSidebar() {
                         <img 
                           src={item.product.imageUrl} 
                           alt={item.product.name}
+                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
                         />
                       </div>

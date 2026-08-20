@@ -65,7 +65,9 @@ export function ProductDetails() {
     );
   }
 
-  const images = [product.imageUrl, ...ADDITIONAL_IMAGES];
+  const images = product.images && product.images.length > 0 
+    ? product.images 
+    : [product.imageUrl, ...ADDITIONAL_IMAGES];
   const currentPrice = product.price * activeSize.multiplier;
 
   return (
@@ -87,18 +89,13 @@ export function ProductDetails() {
           <div className="w-full lg:w-1/2 flex flex-col gap-4 lg:sticky lg:top-28">
             {/* Main Image */}
             <div className="relative rounded-3xl w-full aspect-[4/5] bg-zinc-100 dark:bg-zinc-900 overflow-hidden group">
-              <AnimatePresence mode="wait">
-                <motion.img 
-                  key={activeImage}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  src={images[activeImage]} 
-                  alt={product.name}
-                  className="w-full h-full object-cover object-center absolute inset-0"
-                />
-              </AnimatePresence>
+              <img 
+                key={activeImage}
+                src={images[activeImage]} 
+                alt={product.name}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center transition-opacity duration-300"
+              />
             </div>
             
             {/* Thumbnails (Horizontal Bottom) */}
@@ -118,9 +115,14 @@ export function ProductDetails() {
                   <button 
                     key={idx}
                     onClick={() => setActiveImage(idx)}
-                    className={`relative w-24 shrink-0 aspect-[4/5] snap-start rounded-xl overflow-hidden border-2 transition-all ${activeImage === idx ? 'border-zinc-900 dark:border-white' : 'border-transparent opacity-60 hover:opacity-100'}`}
+                    className={`relative w-24 shrink-0 aspect-[4/5] snap-start rounded-xl overflow-hidden border-2 transition-all ${activeImage === idx ? 'border-zinc-900 dark:border-white opacity-100' : 'border-transparent opacity-70 hover:opacity-100'}`}
                   >
-                    <img src={img} alt={`Thumbnail ${idx}`} className="w-full h-full object-cover" />
+                    <img 
+                      src={img} 
+                      alt={`Thumbnail ${idx}`} 
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover" 
+                    />
                   </button>
                 ))}
               </div>

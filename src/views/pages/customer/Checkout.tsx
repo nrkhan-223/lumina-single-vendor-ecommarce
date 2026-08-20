@@ -257,7 +257,12 @@ export function Checkout() {
                 {cartItems.map((item) => (
                   <div key={item.id} className="flex gap-4">
                     <div className="w-16 h-20 rounded-lg bg-zinc-100 dark:bg-zinc-950 overflow-hidden shrink-0">
-                      <img src={item.product.imageUrl} alt={item.product.name} className="w-full h-full object-cover" />
+                      <img 
+                        src={item.product.imageUrl} 
+                        alt={item.product.name} 
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover" 
+                      />
                     </div>
                     <div className="flex-1 flex flex-col justify-center">
                       <h4 className="text-xs font-bold text-zinc-900 dark:text-white leading-tight pr-2">{item.product.name}</h4>

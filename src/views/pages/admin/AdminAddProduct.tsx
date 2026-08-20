@@ -332,7 +332,12 @@ export function AdminAddProduct() {
                 <div className="grid grid-cols-2 gap-4 mt-4">
                   {images.map((img, idx) => (
                     <div key={idx} className="relative aspect-square rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden group">
-                      <img src={img} alt={`Product view ${idx + 1}`} className="w-full h-full object-cover" />
+                      <img 
+                        src={img} 
+                        alt={`Product view ${idx + 1}`} 
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover" 
+                      />
                       {idx === 0 && (
                         <div className="absolute top-2 left-2 bg-black/80 backdrop-blur-md text-white text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded">
                           Primary

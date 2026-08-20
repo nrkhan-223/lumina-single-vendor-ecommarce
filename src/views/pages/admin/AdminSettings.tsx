@@ -144,7 +144,12 @@ export function AdminSettings() {
                 <div className="lg:col-span-1">
                   <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 group">
                     {banner.imageUrl ? (
-                      <img src={banner.imageUrl} alt={banner.title} className="w-full h-full object-cover" />
+                      <img 
+                        src={banner.imageUrl} 
+                        alt={banner.title} 
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover" 
+                      />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <ImageIcon className="w-8 h-8 text-zinc-400" />

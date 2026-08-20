@@ -162,7 +162,12 @@ export function Navbar() {
                           className="group flex md:flex-col items-center md:items-start gap-4 sm:gap-6 p-2 sm:p-4 md:p-5 -ml-2 sm:-ml-4 md:ml-0 rounded-2xl hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors h-full"
                         >
                           <div className="w-16 h-20 sm:w-24 sm:h-32 md:w-full md:h-auto md:aspect-[4/5] rounded-xl bg-zinc-100 dark:bg-zinc-900 overflow-hidden shrink-0">
-                            <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                            <img 
+                              src={product.imageUrl} 
+                              alt={product.name} 
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                            />
                           </div>
                           <div className="flex-1 md:w-full md:mt-2">
                             <h3 className="text-base sm:text-2xl md:text-lg font-black tracking-tight text-zinc-900 dark:text-white uppercase mb-1 sm:mb-2 group-hover:text-zinc-600 dark:group-hover:text-zinc-400 transition-colors md:line-clamp-2">{product.name}</h3>

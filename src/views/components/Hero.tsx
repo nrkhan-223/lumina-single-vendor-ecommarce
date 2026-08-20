@@ -10,6 +10,7 @@ export function Hero() {
         transition={{ duration: 1.5, ease: "easeOut" }}
         src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=2000&auto=format&fit=crop" 
         alt="Modern interior" 
+        referrerPolicy="no-referrer"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/60" />

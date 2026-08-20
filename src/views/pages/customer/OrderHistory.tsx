@@ -74,7 +74,12 @@ export function OrderHistory() {
                         className="flex items-center gap-4 pb-4 border-b border-zinc-200/50 dark:border-zinc-800/50 last:border-0 last:pb-0"
                       >
                         <div className="w-12 h-12 bg-white dark:bg-zinc-950 rounded-xl overflow-hidden shrink-0 shadow-sm border border-zinc-100 dark:border-zinc-800">
-                          <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal" />
+                          <img 
+                            src={item.imageUrl} 
+                            alt={item.name} 
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover" 
+                          />
                         </div>
                         <div className="flex-1 min-w-0 py-0.5">
                           <h4 className="text-xs font-bold text-zinc-900 dark:text-white uppercase truncate mb-0.5">{item.name}</h4>
