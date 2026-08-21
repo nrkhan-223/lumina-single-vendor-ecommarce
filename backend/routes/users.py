@@ -1,0 +1,59 @@
+from typing import Annotated, List
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.future import select
+
+from backend.core.database import get_db
+from backend.api.deps import get_current_user
+from backend.models.user import User, Address
+from backend.schemas.user import UserResponse, UserUpdate, AddressResponse, AddressCreate
+
+router = APIRouter()
+
+@router.get("/me", response_model=UserResponse)
+async def read_user_me(
+    current_user: Annotated[User, Depends(get_current_user)]
+):
+    return current_user
+
+@router.put("/me", response_model=UserResponse)
+async def update_user_me(
+    user_in: UserUpdate,
+    current_user: Annotated[User, Depends(get_current_user)],
+    db: AsyncSession = Depends(get_db)
+):
+    if user_in.first_name is not None:
+        current_user.first_name = user_in.first_name
+    if user_in.last_name is not None:
+        current_user.last_name = user_in.last_name
+        
+    await db.commit()
+    await db.refresh(current_user)
+    return current_user
+
+@router.get("/me/addresses", response_model=List[AddressResponse])
+async def read_user_addresses(
+    current_user: Annotated[User, Depends(get_current_user)],
+    db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(
+        select(Address).where(Address.user_id == current_user.id)
+    )
+    return result.scalars().all()
+
+@router.post("/me/addresses", response_model=AddressResponse)
+async def create_user_address(
+    address_in: AddressCreate,
+    current_user: Annotated[User, Depends(get_current_user)],
+    db: AsyncSession = Depends(get_db)
+):
+    # If this is set to default, optionally unset other defaults here
+    
+    address = Address(
+        **address_in.model_dump(),
+        user_id=current_user.id
+    )
+    db.add(address)
+    await db.commit()
+    await db.refresh(address)
+    return address
