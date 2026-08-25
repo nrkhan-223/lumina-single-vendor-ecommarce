@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
 from backend.core.database import get_db
-from backend.api.deps import get_current_user
+from backend.api.deps import get_current_user, get_current_admin_user
 from backend.models.user import User, Address
 from backend.schemas.user import UserResponse, UserUpdate, AddressResponse, AddressCreate
 
@@ -31,7 +31,14 @@ async def update_user_me(
     await db.refresh(current_user)
     return current_user
 
-@router.get("/me/addresses", response_model=List[AddressResponse])
+@router.get("/admin", response_model=List[UserResponse])
+async def admin_get_all_users(
+    current_admin: Annotated[User, Depends(get_current_admin_user)],
+    db: AsyncSession = Depends(get_db)
+):
+    result = await db.execute(select(User).order_by(User.created_at.desc()))
+    return result.scalars().all()
+
 async def read_user_addresses(
     current_user: Annotated[User, Depends(get_current_user)],
     db: AsyncSession = Depends(get_db)

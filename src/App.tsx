@@ -1,35 +1,38 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useProductStore } from './stores/productStore';
+
+import { useOrderStore } from './stores/orderStore';
 
 // Core Customer Pages (Eagerly Loaded for Immediate Shell Interaction)
-import { Layout } from './views/pages/customer/Layout';
-import { Home } from './views/pages/customer/Home';
-import { CategoryPage } from './views/pages/customer/CategoryPage';
-import { ProductDetails } from './views/pages/customer/ProductDetails';
-import { Checkout } from './views/pages/customer/Checkout';
-import { ScrollToTop } from './views/components/ScrollToTop';
+import { Layout } from './pages/customer/Layout';
+import { Home } from './pages/customer/Home';
+import { CategoryPage } from './pages/customer/CategoryPage';
+import { ProductDetails } from './pages/customer/ProductDetails';
+import { Checkout } from './pages/customer/Checkout';
+import { ScrollToTop } from './components/ScrollToTop';
 
 // Secondary Customer Pages (Code-Split / Lazy Loaded)
-const Account = lazy(() => import('./views/pages/customer/Account').then(m => ({ default: m.Account })));
-const Profile = lazy(() => import('./views/pages/customer/Profile').then(m => ({ default: m.Profile })));
-const PersonalInfo = lazy(() => import('./views/pages/customer/PersonalInfo').then(m => ({ default: m.PersonalInfo })));
-const SavedAddresses = lazy(() => import('./views/pages/customer/SavedAddresses').then(m => ({ default: m.SavedAddresses })));
-const Settings = lazy(() => import('./views/pages/customer/Settings').then(m => ({ default: m.Settings })));
-const ChangePassword = lazy(() => import('./views/pages/customer/ChangePassword').then(m => ({ default: m.ChangePassword })));
-const OrderHistory = lazy(() => import('./views/pages/customer/OrderHistory').then(m => ({ default: m.OrderHistory })));
-const OrderDetails = lazy(() => import('./views/pages/customer/OrderDetails').then(m => ({ default: m.OrderDetails })));
+const Account = lazy(() => import('./pages/customer/Account').then(m => ({ default: m.Account })));
+const Profile = lazy(() => import('./pages/customer/Profile').then(m => ({ default: m.Profile })));
+const PersonalInfo = lazy(() => import('./pages/customer/PersonalInfo').then(m => ({ default: m.PersonalInfo })));
+const SavedAddresses = lazy(() => import('./pages/customer/SavedAddresses').then(m => ({ default: m.SavedAddresses })));
+const Settings = lazy(() => import('./pages/customer/Settings').then(m => ({ default: m.Settings })));
+const ChangePassword = lazy(() => import('./pages/customer/ChangePassword').then(m => ({ default: m.ChangePassword })));
+const OrderHistory = lazy(() => import('./pages/customer/OrderHistory').then(m => ({ default: m.OrderHistory })));
+const OrderDetails = lazy(() => import('./pages/customer/OrderDetails').then(m => ({ default: m.OrderDetails })));
 
 // Admin Pages (Code-Split / Lazy Loaded to isolate heavy dashboard & analytics bundles)
-const AdminLayout = lazy(() => import('./views/pages/admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
-const AdminDashboard = lazy(() => import('./views/pages/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
-const AdminProducts = lazy(() => import('./views/pages/admin/AdminProducts').then(m => ({ default: m.AdminProducts })));
-const AdminAddProduct = lazy(() => import('./views/pages/admin/AdminAddProduct').then(m => ({ default: m.AdminAddProduct })));
-const AdminOrders = lazy(() => import('./views/pages/admin/AdminOrders').then(m => ({ default: m.AdminOrders })));
-const AdminOrderDetails = lazy(() => import('./views/pages/admin/AdminOrderDetails').then(m => ({ default: m.AdminOrderDetails })));
-const AdminCustomers = lazy(() => import('./views/pages/admin/AdminCustomers').then(m => ({ default: m.AdminCustomers })));
-const AdminCustomerDetails = lazy(() => import('./views/pages/admin/AdminCustomerDetails').then(m => ({ default: m.AdminCustomerDetails })));
-const AdminSettings = lazy(() => import('./views/pages/admin/AdminSettings').then(m => ({ default: m.AdminSettings })));
-const AdminMessages = lazy(() => import('./views/pages/admin/AdminMessages').then(m => ({ default: m.AdminMessages })));
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
+const AdminProducts = lazy(() => import('./pages/admin/AdminProducts').then(m => ({ default: m.AdminProducts })));
+const AdminAddProduct = lazy(() => import('./pages/admin/AdminAddProduct').then(m => ({ default: m.AdminAddProduct })));
+const AdminOrders = lazy(() => import('./pages/admin/AdminOrders').then(m => ({ default: m.AdminOrders })));
+const AdminOrderDetails = lazy(() => import('./pages/admin/AdminOrderDetails').then(m => ({ default: m.AdminOrderDetails })));
+const AdminCustomers = lazy(() => import('./pages/admin/AdminCustomers').then(m => ({ default: m.AdminCustomers })));
+const AdminCustomerDetails = lazy(() => import('./pages/admin/AdminCustomerDetails').then(m => ({ default: m.AdminCustomerDetails })));
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings').then(m => ({ default: m.AdminSettings })));
+const AdminMessages = lazy(() => import('./pages/admin/AdminMessages').then(m => ({ default: m.AdminMessages })));
 
 // Minimalist Loading Fallback matching Lumina Design
 function RouteLoadingFallback() {
@@ -44,6 +47,14 @@ function RouteLoadingFallback() {
 }
 
 export default function App() {
+  const fetchProducts = useProductStore((state) => state.fetchProducts);
+  const fetchOrders = useOrderStore((state) => state.fetchOrders);
+
+  useEffect(() => {
+    fetchProducts();
+    fetchOrders();
+  }, [fetchProducts, fetchOrders]);
+
   return (
     <BrowserRouter>
       <ScrollToTop />
