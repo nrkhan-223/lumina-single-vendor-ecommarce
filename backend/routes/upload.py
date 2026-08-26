@@ -3,9 +3,9 @@ import boto3
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
-from backend.api.deps import get_current_admin_user
-from backend.core.config import settings
-from backend.models.user import User
+from api.deps import get_current_admin_user
+from core.config import settings
+from models.user import User
 
 router = APIRouter()
 

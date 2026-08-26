@@ -2,8 +2,8 @@ from pydantic import BaseModel
 from typing import Optional, List
 from uuid import UUID
 from datetime import datetime
-from backend.models.user import UserRole
-from backend.schemas.user import UserResponse
+from models.user import UserRole
+from schemas.user import UserResponse
 
 class MessageCreate(BaseModel):
     content: str

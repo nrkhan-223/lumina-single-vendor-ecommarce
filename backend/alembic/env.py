@@ -8,14 +8,14 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
 # Import settings to get database URL dynamically
-from backend.core.config import settings
-from backend.core.database import Base
+from core.config import settings
+from core.database import Base
 
 # Import all models so Alembic can read them
-from backend.models.user import User, Address
-from backend.models.catalog import Category, Subcategory, Product, ProductImage, Banner
-from backend.models.order import Order, OrderItem
-from backend.models.chat import Conversation, Message
+from models.user import User, Address
+from models.catalog import Category, Subcategory, Product, ProductImage, Banner
+from models.order import Order, OrderItem
+from models.chat import Conversation, Message
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

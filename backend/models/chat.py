@@ -4,8 +4,8 @@ from sqlalchemy import Column, String, Text, Integer, DateTime, ForeignKey, Enum
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 
-from backend.core.database import Base
-from backend.models.user import UserRole
+from core.database import Base
+from models.user import UserRole
 
 class Conversation(Base):
     __tablename__ = "conversations"

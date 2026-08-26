@@ -5,7 +5,7 @@ from sqlalchemy import Column, String, Numeric, Integer, DateTime, ForeignKey, E
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 
-from backend.core.database import Base
+from core.database import Base
 
 class OrderStatus(str, enum.Enum):
     pending = "pending"

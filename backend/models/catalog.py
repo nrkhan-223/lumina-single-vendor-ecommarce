@@ -5,7 +5,7 @@ from sqlalchemy import Column, String, Text, Numeric, Integer, DateTime, Foreign
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 
-from backend.core.database import Base
+from core.database import Base
 
 class Category(Base):
     __tablename__ = "categories"

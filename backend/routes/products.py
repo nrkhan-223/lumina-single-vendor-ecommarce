@@ -4,11 +4,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from sqlalchemy.orm import selectinload
 
-from backend.core.database import get_db
-from backend.api.deps import get_current_admin_user
-from backend.models.catalog import Product, ProductImage
-from backend.models.user import User
-from backend.schemas.catalog import ProductCreate, ProductUpdate, ProductResponse
+from core.database import get_db
+from api.deps import get_current_admin_user
+from models.catalog import Product, ProductImage
+from models.user import User
+from schemas.catalog import ProductCreate, ProductUpdate, ProductResponse
 
 router = APIRouter()
 

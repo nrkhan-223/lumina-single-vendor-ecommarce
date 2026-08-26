@@ -3,10 +3,10 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from backend.core.database import get_db
-from backend.api.deps import get_current_user, get_current_admin_user
-from backend.models.user import User, Address
-from backend.schemas.user import UserResponse, UserUpdate, AddressResponse, AddressCreate
+from core.database import get_db
+from api.deps import get_current_user, get_current_admin_user
+from models.user import User, Address
+from schemas.user import UserResponse, UserUpdate, AddressResponse, AddressCreate
 
 router = APIRouter()
 

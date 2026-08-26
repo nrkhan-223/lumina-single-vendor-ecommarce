@@ -3,11 +3,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from backend.core.database import get_db
-from backend.api.deps import get_current_admin_user
-from backend.models.catalog import Banner
-from backend.models.user import User
-from backend.schemas.catalog import BannerUpdate, BannerResponse
+from core.database import get_db
+from api.deps import get_current_admin_user
+from models.catalog import Banner
+from models.user import User
+from schemas.catalog import BannerUpdate, BannerResponse
 
 router = APIRouter()
 

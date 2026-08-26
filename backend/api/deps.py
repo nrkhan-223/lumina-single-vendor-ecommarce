@@ -5,10 +5,10 @@ from jose import jwt, JWTError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from backend.core.config import settings
-from backend.core.database import get_db
-from backend.models.user import User
-from backend.schemas.user import TokenData
+from core.config import settings
+from core.database import get_db
+from models.user import User
+from schemas.user import TokenData
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.API_V1_STR}/auth/login")
 

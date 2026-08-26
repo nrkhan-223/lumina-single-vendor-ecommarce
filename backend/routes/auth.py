@@ -4,10 +4,10 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from backend.core.database import get_db
-from backend.core.security import verify_password, get_password_hash, create_access_token
-from backend.models.user import User
-from backend.schemas.user import UserCreate, UserResponse, Token
+from core.database import get_db
+from core.security import verify_password, get_password_hash, create_access_token
+from models.user import User
+from schemas.user import UserCreate, UserResponse, Token
 
 router = APIRouter()
 

@@ -3,9 +3,9 @@ from typing import Optional, List
 from uuid import UUID
 from datetime import datetime
 from decimal import Decimal
-from backend.models.order import OrderStatus
-from backend.schemas.catalog import ProductResponse
-from backend.schemas.user import AddressResponse
+from models.order import OrderStatus
+from schemas.catalog import ProductResponse
+from schemas.user import AddressResponse
 
 class OrderItemCreate(BaseModel):
     product_id: UUID

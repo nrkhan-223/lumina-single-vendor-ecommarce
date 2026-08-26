@@ -6,13 +6,13 @@ from sqlalchemy.future import select
 from sqlalchemy.orm import selectinload
 from jose import jwt, JWTError
 
-from backend.core.config import settings
-from backend.core.database import get_db, AsyncSessionLocal
-from backend.api.deps import get_current_user, get_current_admin_user
-from backend.models.chat import Conversation, Message
-from backend.models.user import User, UserRole
-from backend.schemas.chat import ConversationResponse, MessageResponse, MessageCreate
-from backend.schemas.user import TokenData
+from core.config import settings
+from core.database import get_db, AsyncSessionLocal
+from api.deps import get_current_user, get_current_admin_user
+from models.chat import Conversation, Message
+from models.user import User, UserRole
+from schemas.chat import ConversationResponse, MessageResponse, MessageCreate
+from schemas.user import TokenData
 
 router = APIRouter()
 

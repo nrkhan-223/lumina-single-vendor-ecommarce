@@ -2,7 +2,7 @@ from pydantic import BaseModel, EmailStr, Field
 from typing import Optional, List
 from uuid import UUID
 from datetime import datetime
-from backend.models.user import UserRole
+from models.user import UserRole
 
 # -----------------
 # Address Schemas

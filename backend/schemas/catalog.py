@@ -3,7 +3,7 @@ from typing import Optional, List
 from uuid import UUID
 from datetime import datetime
 from decimal import Decimal
-from backend.models.catalog import BannerType
+from models.catalog import BannerType
 
 # --- Product Images ---
 class ProductImageBase(BaseModel):
