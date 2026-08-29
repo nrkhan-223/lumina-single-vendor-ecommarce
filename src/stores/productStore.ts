@@ -19,8 +19,8 @@ export const useProductStore = create<ProductState>((set) => ({
     set({ isLoading: true });
     try {
       const data = await ApiClient.getProducts(category);
-      if (data && Array.isArray(data) && data.length > 0) {
-        const mapped = (Array.isArray(data) ? data : []).map((d: any) => ({
+      if (data && Array.isArray(data)) {
+        const mapped = data.map((d: any) => ({
           id: d.id,
           name: d.name,
           price: parseFloat(d.price),
@@ -32,11 +32,11 @@ export const useProductStore = create<ProductState>((set) => ({
         }));
         set({ products: mapped, isLoading: false, error: null });
       } else {
-        set({ isLoading: false, error: null }); // keep existing (mock) if API returns empty
+        set({ products: [], isLoading: false, error: null });
       }
     } catch (error) {
-      console.warn("API failed, falling back to mock data", error);
-      set({ isLoading: false, error: 'Failed to fetch API' });
+      console.warn("API failed to fetch products", error);
+      set({ products: [], isLoading: false, error: 'Failed to fetch API' });
     }
   }
 }));

@@ -35,11 +35,36 @@ export function AdminAddProduct() {
   const [images, setImages] = useState<string[]>([]);
   const [imageUrlInput, setImageUrlInput] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate adding product with variants and multiple images
-    console.log('Product added:', { ...formData, sizes, colors, images });
-    navigate('/admin/products');
+    setError('');
+    setIsSubmitting(true);
+    try {
+      // Import ApiClient inside or at top level. Let's make sure it's imported at top.
+      const payload = {
+        name: formData.name,
+        price: parseFloat(formData.price),
+        category: formData.category,
+        subcategory: formData.subCategory,
+        description: formData.description,
+        sizes: sizes,
+        colors: colors,
+        images: images.length > 0 ? images.map(url => ({ url })) : []
+      };
+      
+      const { ApiClient } = await import('../../api/apiClient');
+      await ApiClient.createProduct(payload);
+      
+      console.log('Product added');
+      navigate('/admin/products');
+    } catch (err: any) {
+      console.error('Failed to add product:', err);
+      setError(err.message || 'Failed to add product');
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -112,13 +137,20 @@ export function AdminAddProduct() {
           </button>
           <button 
             onClick={handleSubmit}
-            className="flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-full text-xs font-black tracking-widest uppercase hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+            disabled={isSubmitting}
+            className="flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-6 py-3 rounded-full text-xs font-black tracking-widest uppercase hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
-            Save Product
+            {isSubmitting ? 'Saving...' : 'Save Product'}
           </button>
         </div>
       </header>
+      
+      {error && (
+        <div className="mb-8 p-4 bg-red-50 text-red-600 rounded-xl font-medium">
+          {error}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">

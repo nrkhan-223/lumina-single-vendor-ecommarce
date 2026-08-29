@@ -34,20 +34,16 @@ export function Checkout() {
         quantity: item.quantity
       }));
       await ApiClient.createOrder({
-        shipping_address_id: selectedAddressId.toString(),
+        shipping_address_id: selectedAddressId ? selectedAddressId.toString() : 'new-address',
         items: itemsPayload
       });
       setIsProcessing(false);
       setIsSuccess(true);
       clearCart();
-    } catch(err) {
-      console.warn("API Checkout Failed, doing mock fallback...", err);
-      // Simulate order placement
-      setTimeout(() => {
-        setIsProcessing(false);
-        setIsSuccess(true);
-        clearCart();
-      }, 1500);
+    } catch(err: any) {
+      console.error("API Checkout Failed", err);
+      alert(err.message || "Failed to place order. Please try again.");
+      setIsProcessing(false);
     }
   };
 
