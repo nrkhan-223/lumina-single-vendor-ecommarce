@@ -21,6 +21,12 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
 
+    # Fixed Default Admin Credentials
+    FIRST_ADMIN_EMAIL: str = os.getenv("FIRST_ADMIN_EMAIL", "admin@lumina.com")
+    FIRST_ADMIN_PASSWORD: str = os.getenv("FIRST_ADMIN_PASSWORD", "admin123")
+    FIRST_ADMIN_FIRST_NAME: str = os.getenv("FIRST_ADMIN_FIRST_NAME", "Lumina")
+    FIRST_ADMIN_LAST_NAME: str = os.getenv("FIRST_ADMIN_LAST_NAME", "Admin")
+
     # AWS S3 Settings
     AWS_ACCESS_KEY_ID: str = os.getenv("AWS_ACCESS_KEY_ID", "")
     AWS_SECRET_ACCESS_KEY: str = os.getenv("AWS_SECRET_ACCESS_KEY", "")

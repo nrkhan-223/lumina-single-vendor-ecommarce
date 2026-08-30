@@ -60,6 +60,53 @@ export class ApiClient {
 
   static logout() {
     localStorage.removeItem('access_token');
+    localStorage.removeItem('isAuthenticated');
+  }
+
+  // --- Admin Auth ---
+  static async adminLogin(email: string, password: string) {
+    const formData = new URLSearchParams();
+    formData.append('username', email);
+    formData.append('password', password);
+
+    try {
+      let response;
+      try {
+        response = await axios.post(`${API_BASE_URL}/auth/admin/login`, formData, {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+        });
+      } catch (adminErr: any) {
+        if (adminErr.response && adminErr.response.status === 404) {
+          response = await axios.post(`${API_BASE_URL}/auth/login`, formData, {
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+          });
+        } else {
+          throw adminErr;
+        }
+      }
+
+      const data = response.data;
+      if (data.access_token) {
+        localStorage.setItem('access_token', data.access_token);
+        localStorage.setItem('admin_token', data.access_token);
+        localStorage.setItem('isAdminAuthenticated', 'true');
+      }
+      return data;
+    } catch (error: any) {
+      if (error.response && error.response.data) {
+        throw new Error(error.response.data.detail || 'Admin login failed');
+      }
+      throw new Error(error.message || 'Admin login failed');
+    }
+  }
+
+  static adminLogout() {
+    localStorage.removeItem('isAdminAuthenticated');
+    localStorage.removeItem('admin_token');
   }
 
   // --- Users ---

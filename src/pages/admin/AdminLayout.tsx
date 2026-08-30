@@ -1,14 +1,18 @@
 import { useEffect } from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Outlet, Link, useLocation, Navigate, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Package, ShoppingCart, Users, Settings, LogOut, ArrowLeft, Sun, Moon, MessageSquare } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useThemeStore } from '../../stores/themeStore';
 import { useMessageStore } from '../../stores';
+import { ApiClient } from '../../api/apiClient';
 
 export function AdminLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
   const { theme, toggleTheme } = useThemeStore();
   const { conversations } = useMessageStore();
+
+  const isAdmin = localStorage.getItem('isAdminAuthenticated') === 'true';
 
   useEffect(() => {
     if (theme === 'dark') {
@@ -17,6 +21,15 @@ export function AdminLayout() {
       document.documentElement.classList.remove('dark');
     }
   }, [theme]);
+
+  const handleLogout = () => {
+    ApiClient.adminLogout();
+    navigate('/admin/login');
+  };
+
+  if (!isAdmin) {
+    return <Navigate to="/admin/login" replace />;
+  }
 
   const unreadMessages = conversations.reduce((sum, conv) => sum + conv.unreadByAdmin, 0);
 
@@ -90,6 +103,7 @@ export function AdminLayout() {
             Storefront
           </Link>
           <button 
+            onClick={handleLogout}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold tracking-widest uppercase text-zinc-500 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 transition-all"
           >
             <LogOut className="w-4 h-4" />

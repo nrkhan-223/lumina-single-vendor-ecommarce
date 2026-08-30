@@ -7,7 +7,7 @@ from sqlalchemy.future import select
 
 from core.config import settings
 from core.database import get_db
-from models.user import User
+from models.user import User, UserRole
 from schemas.user import TokenData
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.API_V1_STR}/auth/login")
@@ -40,9 +40,10 @@ async def get_current_user(
 async def get_current_admin_user(
     current_user: Annotated[User, Depends(get_current_user)]
 ) -> User:
-    if current_user.role != "admin":
+    role_str = current_user.role.value if hasattr(current_user.role, 'value') else str(current_user.role)
+    if role_str != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not enough privileges"
+            detail="Access forbidden: Administrator privileges required"
         )
     return current_user

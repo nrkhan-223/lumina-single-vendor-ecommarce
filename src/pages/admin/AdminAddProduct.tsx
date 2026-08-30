@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Upload, Save, X, Plus } from 'lucide-react';
+import { ApiClient } from '../../api/apiClient';
 import { Product } from '../../types';
 
 const CATEGORIES_MAP: Record<string, string[]> = {
@@ -13,7 +14,6 @@ const CATEGORIES_MAP: Record<string, string[]> = {
 
 export function AdminAddProduct() {
   const navigate = useNavigate();
-  // We can just use an internal state for form since we're mostly mocking it right now
   const [formData, setFormData] = useState({
     name: '',
     price: '',
@@ -43,7 +43,6 @@ export function AdminAddProduct() {
     setError('');
     setIsSubmitting(true);
     try {
-      // Import ApiClient inside or at top level. Let's make sure it's imported at top.
       const payload = {
         name: formData.name,
         price: parseFloat(formData.price),
@@ -55,10 +54,7 @@ export function AdminAddProduct() {
         images: images.length > 0 ? images.map(url => ({ url })) : []
       };
       
-      const { ApiClient } = await import('../../api/apiClient');
       await ApiClient.createProduct(payload);
-      
-      console.log('Product added');
       navigate('/admin/products');
     } catch (err: any) {
       console.error('Failed to add product:', err);

@@ -133,7 +133,7 @@ export function Account() {
           </AnimatePresence>
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-8 text-center space-y-4">
           <p className="text-sm font-medium text-zinc-500">
             {isLogin ? "Don't have an account? " : "Already have an account? "}
             <button
@@ -146,6 +146,16 @@ export function Account() {
               {isLogin ? 'Create one' : 'Sign in'}
             </button>
           </p>
+
+          <div className="pt-4 border-t border-zinc-200 dark:border-zinc-900">
+            <button
+              type="button"
+              onClick={() => navigate('/admin/login')}
+              className="text-[10px] font-black tracking-widest uppercase text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+            >
+              Go to Admin Portal →
+            </button>
+          </div>
         </div>
       </div>
     </div>

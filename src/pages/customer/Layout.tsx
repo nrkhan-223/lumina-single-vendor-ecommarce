@@ -83,9 +83,12 @@ export function Layout() {
             </h1>
             <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-600">
               <p>&copy; {new Date().getFullYear()} Lumina Studio</p>
-              <div className="flex space-x-8">
+              <div className="flex space-x-8 items-center">
                 <a href="#" className="hover:text-zinc-400 transition-colors">Terms</a>
                 <a href="#" className="hover:text-zinc-400 transition-colors">Privacy</a>
+                <Link to="/admin/login" className="hover:text-zinc-300 transition-colors text-zinc-500">
+                  Admin Portal
+                </Link>
               </div>
             </div>
           </div>

@@ -39,6 +39,7 @@ async def admin_get_all_users(
     result = await db.execute(select(User).order_by(User.created_at.desc()))
     return result.scalars().all()
 
+@router.get("/me/addresses", response_model=List[AddressResponse])
 async def read_user_addresses(
     current_user: Annotated[User, Depends(get_current_user)],
     db: AsyncSession = Depends(get_db)
